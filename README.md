@@ -2,7 +2,7 @@
 
 Удобный и быстрый VPN-клиент для Android на базе ядра Xray.
 
-- **Telegram-канал:** [https://t.me/KirCheats](https://t.me/KirCheats)
+- **Telegram-канал:** [https://t.me/KirCheats](https://t.me/KirProgramm
 - **Скачать последнюю версию:** [Раздел Releases](https://github.com/Kirmaster26533/Veil-Proxy/releases/latest)
 - **История изменений:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -14,7 +14,3 @@
 - **`Veil-<версия>-universal.apk`** — универсальная сборка для любых устройств Android и эмуляторов.
 
 Новые версии можно устанавливать поверх предыдущих — все подписки, серверы и настройки сохраняются.
-
-## Автоматическая проверка обновлений
-
-В разделе **Настройки → О приложении** можно указать репозиторий `Kirmaster26533/Veil-Proxy`, чтобы приложение само проверяло новые релизы на GitHub и предлагало скачать свежий APK.
