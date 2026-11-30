@@ -8,20 +8,20 @@ VPN-клиент для Android на базе ядра Xray.
 
 <p>
   <a href="https://github.com/Kirmaster26533/Veil-Proxy/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Kirmaster26533/Veil-Proxy?label=Версия&color=6750A4&style=for-the-badge" alt="Последняя версия">
+    <img src="https://img.shields.io/github/v/release/Kirmaster26533/Veil-Proxy?label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=6750A4&style=for-the-badge" alt="Последняя версия">
   </a>
   <a href="https://github.com/Kirmaster26533/Veil-Proxy/releases">
-    <img src="https://img.shields.io/github/downloads/Kirmaster26533/Veil-Proxy/total?label=Скачиваний&color=4F378B&style=for-the-badge" alt="Скачивания">
+    <img src="https://img.shields.io/github/downloads/Kirmaster26533/Veil-Proxy/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9&color=4F378B&style=for-the-badge" alt="Скачиваний">
   </a>
-  <a href="https://t.me/KirCheats">
-    <img src="https://img.shields.io/badge/Telegram-KirCheats-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  <a href="https://t.me/KirProgramm">
+    <img src="https://img.shields.io/badge/Telegram-KirProgramm-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
   </a>
 </p>
 
 <p>
   <a href="https://github.com/Kirmaster26533/Veil-Proxy/releases/latest">Скачать APK</a> •
   <a href="CHANGELOG.md">История изменений</a> •
-  <a href="https://t.me/KirCheats">Telegram-канал</a>
+  <a href="https://t.me/KirProgramm">Telegram-канал</a>
 </p>
 
 </div>
@@ -82,4 +82,4 @@ VPN-клиент для Android на базе ядра Xray.
 
 - **Скачать последнюю версию:** [github.com/Kirmaster26533/Veil-Proxy/releases/latest](https://github.com/Kirmaster26533/Veil-Proxy/releases/latest)
 - **История изменений:** [CHANGELOG.md](CHANGELOG.md)
-- **Telegram-канал:** [t.me/KirCheats](https://t.me/KirCheats)
+- **Telegram-канал:** [t.me/KirProgramm](https://t.me/KirProgramm)
