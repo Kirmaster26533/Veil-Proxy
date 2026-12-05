@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veil Proxy - VPN клиент для Android на базе Xray (VLESS, Hysteria 2, WireGuard)</title>
+  <meta name="description" content="Veil Proxy - бесплатный VPN и прокси-клиент для Android на ядре Xray. Поддержка VLESS Reality, Hysteria 2, Trojan, VMess, Shadowsocks, WireGuard и AmneziaWG, гибкая маршрутизация, кастомизация и встроенный браузер.">
+  <meta name="keywords" content="Veil, Veil Proxy, Veil VPN, VPN Android, Xray Android, VLESS, Reality, Hysteria 2, WireGuard, AmneziaWG, прокси клиент Android">
+  <link rel="canonical" href="https://kirmaster26533.github.io/Veil-Proxy/">
+  <link rel="icon" href="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/icon.png">
+  <!-- GOOGLE_VERIFICATION_META -->
+  <!-- YANDEX_VERIFICATION_META -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Veil Proxy - VPN клиент для Android на базе Xray">
+  <meta property="og:description" content="Android-клиент на ядре Xray с поддержкой VLESS, Hysteria 2, Trojan, VMess, Shadowsocks, WireGuard и AmneziaWG.">
+  <meta property="og:url" content="https://kirmaster26533.github.io/Veil-Proxy/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Veil Proxy - VPN клиент для Android">
+  <meta name="twitter:description" content="VPN и прокси-клиент для Android на базе ядра Xray.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Veil Proxy",
+    "alternateName": ["Veil", "Veil VPN"],
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://kirmaster26533.github.io/Veil-Proxy/",
+    "downloadUrl": "https://github.com/Kirmaster26533/Veil-Proxy/releases/latest",
+    "sameAs": [
+      "https://github.com/Kirmaster26533/Veil-Proxy",
+      "https://t.me/KirProgramm"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    },
+    "description": "VPN клиент для Android на базе ядра Xray с поддержкой VLESS, Hysteria 2, Trojan, VMess, Shadowsocks, WireGuard и AmneziaWG."
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #1d184d;
+      --bg-bottom: #0f0d24;
+      --card: #1d1a38;
+      --border: #3a346e;
+      --accent: #8b76ff;
+      --accent-hover: #9f8dff;
+      --text: #f2f1fb;
+      --muted: #b0accb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 20px 0 36px;
+    }
+    .logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: #292550; transform: translateY(-1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .section-title {
+      margin: 34px 0 16px;
+      font-size: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #d7d0ff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .shots img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #14122b;
+      display: block;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: #b9adff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo" src="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/icon.png" alt="Veil Proxy" width="92" height="92">
+      <h1>Veil Proxy</h1>
+      <p class="subtitle">
+        VPN и прокси-клиент для Android на базе ядра Xray. Поддерживает VLESS Reality, Hysteria 2, Trojan, VMess, Shadowsocks, WireGuard и AmneziaWG.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Kirmaster26533/Veil-Proxy/releases/latest">Скачать APK на GitHub</a>
+        <a class="btn" href="https://github.com/Kirmaster26533/Veil-Proxy">Страница проекта</a>
+        <a class="btn" href="https://t.me/KirProgramm">Telegram-канал</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Основные возможности</h2>
+    <section class="grid">
+      <article class="card">
+        <h3>Протоколы и подписки</h3>
+        <p>Импорт ссылок, QR-кодов, JSON-конфигов и подписок с автообновлением, поддержкой Happ-ссылок, групп серверов и гостевого доступа.</p>
+      </article>
+      <article class="card">
+        <h3>Маршрутизация и DNS</h3>
+        <p>Свои правила Proxy, Direct и Block, базы GeoSite и GeoIP, выбор приложений для VPN, Kill Switch и тонкие настройки туннеля.</p>
+      </article>
+      <article class="card">
+        <h3>Автопинг и мониторинг</h3>
+        <p>Проверка задержки, автопереключение на резервный сервер, статистика трафика, встроенный спидтест и журналы событий.</p>
+      </article>
+      <article class="card">
+        <h3>Интерфейс и приватность</h3>
+        <p>Обычный режим и экран "Одна кнопка", настройка цветов, анимаций и фона, резервное копирование и встроенный браузер.</p>
+      </article>
+    </section>
+
+    <h2 class="section-title">Скриншоты</h2>
+    <section class="shots">
+      <img src="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/screenshots/main.png" alt="Главный экран Veil Proxy" loading="lazy">
+      <img src="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/screenshots/one_button.png" alt="Режим Одна кнопка в Veil Proxy" loading="lazy">
+      <img src="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/screenshots/monitoring.png" alt="Мониторинг трафика в Veil Proxy" loading="lazy">
+      <img src="https://raw.githubusercontent.com/Kirmaster26533/Veil-Proxy/main/assets/screenshots/settings.png" alt="Настройки Veil Proxy" loading="lazy">
+    </section>
+
+    <footer>
+      <span>Veil Proxy - Android 8.0+</span>
+      <span>
+        <a href="https://github.com/Kirmaster26533/Veil-Proxy">GitHub</a> ·
+        <a href="https://github.com/Kirmaster26533/Veil-Proxy/releases">Все релизы</a> ·
+        <a href="https://github.com/Kirmaster26533/Veil-Proxy/blob/main/CHANGELOG.md">История изменений</a> ·
+        <a href="https://t.me/KirProgramm">Telegram</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

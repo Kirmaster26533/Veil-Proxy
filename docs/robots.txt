@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kirmaster26533.github.io/Veil-Proxy/sitemap.xml
