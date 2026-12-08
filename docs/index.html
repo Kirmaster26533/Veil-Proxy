@@ -461,6 +461,26 @@
       font-size: 0.85rem;
     }
 
+    .changelog-body strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .changelog-body hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .changelog-body a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .changelog-body a:hover {
+      text-decoration: underline;
+    }
+
     /* Подвал */
     .footer {
       border-top: 1px solid var(--border);
@@ -730,6 +750,24 @@
       let html = '';
       let inList = false;
 
+      function formatInline(text) {
+        const codes = [];
+        let out = text.replace(/`([^`]+)`/g, (_, code) => {
+          const idx = codes.length;
+          codes.push(`<code>${code}</code>`);
+          return `\u0000CODE${idx}\u0000`;
+        });
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        out = out.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+          '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+        out = out.replace(/(^|[^\w*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+        out = out.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
+        return out;
+      }
+
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line) {
@@ -740,26 +778,30 @@
           continue;
         }
 
-        const formatted = line.replace(/`([^`]+)`/g, '<code>$1</code>');
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<hr />';
+          continue;
+        }
 
-        if (formatted.startsWith('### ')) {
+        if (line.startsWith('### ')) {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<h5>${formatted.slice(4)}</h5>`;
-        } else if (formatted.startsWith('## ')) {
+          html += `<h5>${formatInline(line.slice(4))}</h5>`;
+        } else if (line.startsWith('## ')) {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<h4>${formatted.slice(3)}</h4>`;
-        } else if (formatted.startsWith('# ')) {
+          html += `<h4>${formatInline(line.slice(3))}</h4>`;
+        } else if (line.startsWith('# ')) {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<h4>${formatted.slice(2)}</h4>`;
-        } else if (formatted.startsWith('- ') || formatted.startsWith('* ')) {
+          html += `<h4>${formatInline(line.slice(2))}</h4>`;
+        } else if (line.startsWith('- ') || line.startsWith('* ')) {
           if (!inList) {
             html += '<ul class="changelog-list">';
             inList = true;
           }
-          html += `<li>${formatted.slice(2)}</li>`;
+          html += `<li>${formatInline(line.slice(2))}</li>`;
         } else {
           if (inList) { html += '</ul>'; inList = false; }
-          html += `<p>${formatted}</p>`;
+          html += `<p>${formatInline(line)}</p>`;
         }
       }
 
